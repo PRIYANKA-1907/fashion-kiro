@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download GitHub Tools</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        
+        .option {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .option h2 {
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        
+        .option p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 1.1em;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .recommended {
+            position: relative;
+            border: 3px solid #ffd700;
+        }
+        
+        .badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #ffd700;
+            color: #333;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .features {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+        
+        .features li {
+            margin: 10px 0;
+            font-size: 1.05em;
+        }
+        
+        .note {
+            background: #f0f0f0;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .note h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Push to GitHub</h1>
+        <p class="subtitle">Choose your preferred method to upload StyleSense to GitHub</p>
+        
+        <div class="option recommended">
+            <span class="badge">⭐ RECOMMENDED</span>
+            <h2>Option 1: GitHub Desktop</h2>
+            <p>The easiest way - visual interface, no command line needed!</p>
+            <ul class="features">
+                <li>✓ User-friendly visual interface</li>
+                <li>✓ Automatic authentication</li>
+                <li>✓ Perfect for beginners</li>
+                <li>✓ No terminal commands required</li>
+            </ul>
+            <a href="https://desktop.github.com/" class="btn" target="_blank">
+                Download GitHub Desktop
+            </a>
+        </div>
+        
+        <div class="option">
+            <h2>Option 2: Git Command Line</h2>
+            <p>For developers who prefer terminal commands</p>
+            <ul class="features">
+                <li>✓ Full control via command line</li>
+                <li>✓ Industry standard tool</li>
+                <li>✓ Works with all Git features</li>
+                <li>✓ Lightweight installation</li>
+            </ul>
+            <a href="https://git-scm.com/download/win" class="btn" target="_blank">
+                Download Git for Windows
+            </a>
+        </div>
+        
+        <div class="note">
+            <h3>📋 After Installation:</h3>
+            <p><strong>If you chose GitHub Desktop:</strong></p>
+            <ol style="margin-left: 20px; margin-top: 10px;">
+                <li>Open GitHub Desktop</li>
+                <li>Sign in with your GitHub account</li>
+                <li>Click "File" → "Add local repository"</li>
+                <li>Select: C:\Users\Rathi Devi S\Desktop\fashion kiro</li>
+                <li>Click "Publish repository"</li>
+                <li>Done! ✓</li>
+            </ol>
+            
+            <p style="margin-top: 20px;"><strong>If you chose Git Command Line:</strong></p>
+            <ol style="margin-left: 20px; margin-top: 10px;">
+                <li>Install Git with default settings</li>
+                <li>Restart your terminal</li>
+                <li>Double-click: PUSH_TO_GITHUB.bat</li>
+                <li>Follow the prompts</li>
+                <li>Done! ✓</li>
+            </ol>
+        </div>
+        
+        <div class="note" style="margin-top: 20px; background: #e8f5e9; border-left-color: #4caf50;">
+            <h3 style="color: #4caf50;">🔒 Your API Key is Protected</h3>
+            <p>Don't worry! I've created a .gitignore file that prevents your Groq API key from being uploaded to GitHub. Only your code will be shared, not your secrets!</p>
+        </div>
+    </div>
+</body>
+</html>

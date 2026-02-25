@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleSense - Skin Tone Detector</title>
+    <link rel="stylesheet" href="skin-tone-style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">👗</span>
+                <span class="logo-text">StyleSense</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="chatbot.html" class="nav-link">AI Chat</a>
+                </li>
+                <li class="nav-item">
+                    <a href="skin-tone-detector.html" class="nav-link active">Skin Tone</a>
+                </li>
+                <li class="nav-item">
+                    <a href="demo_with_images.html" class="nav-link">Demo</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <header class="page-header">
+            <h1>🎨 Skin Tone Detector</h1>
+            <p>Discover your skin tone for personalized fashion recommendations</p>
+        </header>
+
+        <div class="container">
+            <div class="info-card">
+                <h3>📸 How It Works</h3>
+                <p>Upload a photo or use your camera to detect your skin tone. We'll analyze your complexion and suggest the best colors and styles for you!</p>
+            </div>
+
+            <div class="controls">
+                <button id="cameraBtn" class="control-btn camera-btn">
+                    📷 Use Camera
+                </button>
+                <label for="fileInput" class="control-btn file-label">
+                    📁 Upload Image
+                </label>
+                <input type="file" id="fileInput" accept="image/*" hidden>
+            </div>
+
+            <div class="preview-section">
+                <video id="video" autoplay></video>
+                <canvas id="canvas"></canvas>
+                <button id="captureBtn" class="capture-btn" style="display: none;">
+                    📸 Capture Photo
+                </button>
+            </div>
+
+            <div id="result" class="result"></div>
+
+            <div id="recommendations" class="recommendations" style="display: none;">
+                <h3>💡 Personalized Recommendations</h3>
+                <div id="colorSuggestions" class="color-suggestions"></div>
+                <div id="styleTips" class="style-tips"></div>
+                <button id="getOutfitBtn" class="get-outfit-btn" style="display: none;">
+                    👗 Get Outfit Recommendations
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="skin-tone-script.js"></script>
+</body>
+</html>

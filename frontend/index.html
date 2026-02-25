@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleSense - AI Fashion Recommender</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">👗</span>
+                <span class="logo-text">StyleSense</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link active">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#how-it-works" class="nav-link">How It Works</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#features" class="nav-link">Features</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="demo_with_images.html" class="nav-link">Demo</a>
+                </li>
+                <li class="nav-item">
+                    <a href="chatbot.html" class="nav-link">AI Chat 🤖</a>
+                </li>
+                <li class="nav-item">
+                    <a href="skin-tone-detector.html" class="nav-link">Skin Tone 🎨</a>
+                </li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header id="home">
+            <h1>👗 StyleSense</h1>
+            <p>Your AI-Powered Fashion Assistant</p>
+        </header>
+
+        <div class="upload-section">
+            <form id="styleForm">
+                <div class="form-group">
+                    <label>Upload Your Photo</label>
+                    <input type="file" id="imageInput" accept="image/*" required>
+                    <div id="imagePreview"></div>
+                </div>
+
+                <!-- Basic Preferences -->
+                <div class="preferences-section">
+                    <h3>Basic Preferences</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select id="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="unisex">Unisex/Non-binary</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Occasion</label>
+                            <select id="occasion" required>
+                                <option value="">Select Occasion</option>
+                                <option value="party">Party</option>
+                                <option value="office">Office</option>
+                                <option value="wedding">Wedding</option>
+                                <option value="casual">Casual</option>
+                                <option value="date">Date Night</option>
+                                <option value="formal">Formal Event</option>
+                                <option value="beach">Beach/Vacation</option>
+                                <option value="sports">Sports/Gym</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Budget</label>
+                            <select id="budget" required>
+                                <option value="">Select Budget</option>
+                                <option value="low">Low Budget ($)</option>
+                                <option value="medium">Medium Budget ($$)</option>
+                                <option value="high">Premium ($$$)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Style Preferences -->
+                <div class="preferences-section">
+                    <h3>Style Preferences</h3>
+                    
+                    <div class="form-group">
+                        <label>Style Type</label>
+                        <select id="styleType">
+                            <option value="">Any Style</option>
+                            <option value="modern">Modern</option>
+                            <option value="traditional">Traditional</option>
+                            <option value="casual">Casual</option>
+                            <option value="formal">Formal</option>
+                            <option value="bohemian">Bohemian</option>
+                            <option value="vintage">Vintage</option>
+                            <option value="minimalist">Minimalist</option>
+                            <option value="streetwear">Streetwear</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preferred Colors (Select multiple)</label>
+                        <div class="color-options">
+                            <label class="color-checkbox">
+                                <input type="checkbox" name="colors" value="black">
+                                <span class="color-box" style="background: #000000;"></span>
+                                <span>Black</span>
+                            </label>
+                            <label class="color-checkbox">
+                                <input type="checkbox" name="colors" value="white">
+                                <span class="color-box" style="background: #FFFFFF; border: 1px solid #ddd;"></span>
+                                <span>White</span>
+                            </label>
+                            <label class="color-checkbox">
+                                <input type="checkbox" name="colors" value="blue">
+                                <span class="color-box" style="background: #4A90E2;"></span>
+                                <span>Blue</span>
+                            </label>
+                            <label class="color-checkbox">
+                                <input type="checkbox" name="colors" value="red">
+                                <span class="color-box" style="background: #E74C3C;"></span>
+                                <span>Red</span>
+                            </label>
+                            <label class="color-checkbox">
+                                <input type="checkbox" name="colors" value="green">
+                                <span class="color-box" style="background: #27AE60;"></span>
+                                <span>Green</span>
+                            </label>
+                            <label class="color-checkbox">
+                                <input type="checkbox" name="colors" value="yellow">
+                                <span class="color-box" style="background: #F39C12;"></span>
+                                <span>Yellow</span>
+                            </label>
+                            <label class="color-checkbox">
+                                <input type="checkbox" name="colors" value="pink">
+                                <span class="color-box" style="background: #E91E63;"></span>
+                                <span>Pink</span>
+                            </label>
+                            <label class="color-checkbox">
+                                <input type="checkbox" name="colors" value="purple">
+                                <span class="color-box" style="background: #9B59B6;"></span>
+                                <span>Purple</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Details -->
+                <div class="preferences-section">
+                    <h3>Personal Details (Optional)</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Body Type</label>
+                            <select id="bodyType">
+                                <option value="">Not specified</option>
+                                <option value="hourglass">Hourglass</option>
+                                <option value="pear">Pear</option>
+                                <option value="apple">Apple</option>
+                                <option value="rectangle">Rectangle</option>
+                                <option value="inverted_triangle">Inverted Triangle</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Skin Tone</label>
+                            <select id="skinTone">
+                                <option value="">Not specified</option>
+                                <option value="fair">Fair</option>
+                                <option value="medium">Medium</option>
+                                <option value="olive">Olive</option>
+                                <option value="tan">Tan</option>
+                                <option value="deep">Deep</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Preferences -->
+                <div class="preferences-section">
+                    <h3>Additional Preferences</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Season</label>
+                            <select id="season">
+                                <option value="">Current Season</option>
+                                <option value="spring">Spring</option>
+                                <option value="summer">Summer</option>
+                                <option value="fall">Fall</option>
+                                <option value="winter">Winter</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Weather</label>
+                            <select id="weather">
+                                <option value="">Any Weather</option>
+                                <option value="hot">Hot</option>
+                                <option value="warm">Warm</option>
+                                <option value="cool">Cool</option>
+                                <option value="cold">Cold</option>
+                                <option value="rainy">Rainy</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Special Requirements</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="requirements" value="modest">
+                                <span>Modest/Conservative</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="requirements" value="comfortable">
+                                <span>Comfort Priority</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="requirements" value="trendy">
+                                <span>Trendy/Fashion-forward</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="requirements" value="sustainable">
+                                <span>Sustainable Fashion</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Get Personalized Style Recommendation</button>
+            </form>
+        </div>
+
+        <div id="results" class="results-section" style="display: none;">
+            <h2>Your Personalized Style</h2>
+            <div id="outfitVisuals" class="outfit-visuals"></div>
+            <div id="recommendation"></div>
+        </div>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="info-section">
+            <h2>How It Works</h2>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Upload Photo</h3>
+                    <p>Upload your photo or any fashion reference image</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Select Preferences</h3>
+                    <p>Choose occasion and budget that fits your needs</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Get Recommendations</h3>
+                    <p>Receive AI-powered outfit suggestions with real images</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Style Confidently</h3>
+                    <p>Follow professional styling tips and look amazing</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="info-section">
+            <h2>Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered</h3>
+                    <p>Gemini AI analyzes your style and provides personalized recommendations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📸</div>
+                    <h3>Real Images</h3>
+                    <p>See actual dress photos from high-quality fashion collections</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Style Matching</h3>
+                    <p>Color harmony, body type, and occasion-appropriate suggestions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3>Expert Tips</h3>
+                    <p>Professional styling advice for every recommendation</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Trend-Aware</h3>
+                    <p>Stay updated with current fashion trends and seasonal styles</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Budget-Friendly</h3>
+                    <p>Options for every budget from affordable to premium</p>
+                </div>
+                <div class="feature-card" onclick="window.location.href='chatbot.html'" style="cursor: pointer; border: 2px solid #667eea;">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Chatbot</h3>
+                    <p>Chat with your personal AI fashion assistant for instant advice</p>
+                </div>
+                <div class="feature-card" onclick="window.location.href='skin-tone-detector.html'" style="cursor: pointer; border: 2px solid #f5576c;">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Skin Tone Detector</h3>
+                    <p>Discover your skin tone and get personalized color recommendations</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="info-section">
+            <h2>About StyleSense</h2>
+            <div class="about-content">
+                <p>StyleSense is an AI-powered fashion recommendation platform that combines cutting-edge technology with fashion expertise. Using Google Gemini AI and computer vision, we analyze your style preferences and provide personalized outfit suggestions.</p>
+                <p>Our mission is to make fashion accessible, personalized, and enjoyable for everyone. Whether you're dressing for a party, office, wedding, or casual outing, StyleSense has you covered.</p>
+                <div class="tech-stack">
+                    <h3>Powered By</h3>
+                    <div class="tech-badges">
+                        <span class="tech-badge">Gemini AI</span>
+                        <span class="tech-badge">Computer Vision</span>
+                        <span class="tech-badge">FastAPI</span>
+                        <span class="tech-badge">Unsplash</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>StyleSense</h3>
+                <p>Your AI-Powered Fashion Assistant</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="demo_with_images.html">Demo</a></li>
+                    <li><a href="../docs/README.md">Documentation</a></li>
+                    <li><a href="../STREAMLIT_GUIDE.md">Streamlit Version</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 StyleSense. Made with ❤️ using Gemini AI</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

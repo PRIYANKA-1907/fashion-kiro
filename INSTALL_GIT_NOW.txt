@@ -1,0 +1,44 @@
+═══════════════════════════════════════════════════════════════
+   INSTALL GIT - QUICK GUIDE
+═══════════════════════════════════════════════════════════════
+
+Git is not installed on your computer. Here's how to install it:
+
+STEP 1: Download Git
+→ Click this link: https://git-scm.com/download/win
+→ The download should start automatically
+→ File name: Git-2.xx.x-64-bit.exe
+
+STEP 2: Install Git
+→ Run the downloaded installer
+→ Click "Next" through all screens (use default settings)
+→ Click "Install"
+→ Click "Finish"
+
+STEP 3: Verify Installation
+→ Close and reopen Command Prompt
+→ Type: git --version
+→ You should see: git version 2.xx.x
+
+STEP 4: Come Back Here
+→ After installation, double-click: PUSH_TO_GITHUB.bat
+→ Or let me know and I'll help you push
+
+═══════════════════════════════════════════════════════════════
+   ALTERNATIVE: USE GITHUB DESKTOP (EASIER!)
+═══════════════════════════════════════════════════════════════
+
+If you want a visual interface instead:
+
+1. Download: https://desktop.github.com/
+2. Install and sign in with your GitHub account
+3. Click "File" → "Add local repository"
+4. Browse to: C:\Users\Rathi Devi S\Desktop\fashion kiro
+5. Click "Publish repository"
+6. Choose name and visibility
+7. Click "Publish repository"
+8. Done! ✓
+
+This is MUCH EASIER for beginners!
+
+═══════════════════════════════════════════════════════════════

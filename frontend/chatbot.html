@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleSense AI Chatbot - Fashion Assistant</title>
+    <link rel="stylesheet" href="chatbot-style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">👗</span>
+                <span class="logo-text">StyleSense AI Chat</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="chatbot.html" class="nav-link active">AI Chat</a>
+                </li>
+                <li class="nav-item">
+                    <a href="demo_with_images.html" class="nav-link">Demo</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>🤖 Fashion AI Assistant</h1>
+            <p>Chat with your personal AI stylist</p>
+        </header>
+
+        <div class="chat-container">
+            <!-- Chat Messages Area -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <p>Hello! I'm your StyleSense AI Fashion Assistant! 👗✨</p>
+                        <p><strong>I can help you with:</strong></p>
+                        <ul>
+                            <li>👤 Outfit recommendations for any occasion</li>
+                            <li>📏 How to identify your body type (step-by-step)</li>
+                            <li>🎨 How to detect your skin tone & undertone</li>
+                            <li>👗 Pattern selection guide for your body type</li>
+                            <li>👔 Gender-specific fashion advice (Men/Women/Unisex)</li>
+                            <li>🌈 Color matching and coordination</li>
+                            <li>🔥 Current fashion trends 2024-2026</li>
+                            <li>✨ Professional styling tips</li>
+                        </ul>
+                        <p><strong>Try asking me:</strong></p>
+                        <ul>
+                            <li>"How to identify my body type?"</li>
+                            <li>"How to detect my skin tone?"</li>
+                            <li>"Pattern guide for pear body type"</li>
+                            <li>"Fashion advice for men"</li>
+                            <li>"Fashion advice for women"</li>
+                            <li>"What should I wear to a party?"</li>
+                            <li>"What colors go with blue?"</li>
+                            <li>"What's trending in fashion?"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="sendQuickMessage('What should I wear to a party?')">
+                    🎉 Party Outfit
+                </button>
+                <button class="quick-btn" onclick="sendQuickMessage('How to identify my body type?')">
+                    📏 Body Type Test
+                </button>
+                <button class="quick-btn" onclick="sendQuickMessage('How to detect my skin tone?')">
+                    🎨 Skin Tone Test
+                </button>
+                <button class="quick-btn" onclick="sendQuickMessage('Pattern selection guide')">
+                    👗 Pattern Guide
+                </button>
+                <button class="quick-btn" onclick="sendQuickMessage('Fashion advice for men')">
+                    👔 Men\'s Fashion
+                </button>
+                <button class="quick-btn" onclick="sendQuickMessage('Fashion advice for women')">
+                    👗 Women\'s Fashion
+                </button>
+                <button class="quick-btn" onclick="sendQuickMessage('What colors go together?')">
+                    🌈 Color Matching
+                </button>
+                <button class="quick-btn" onclick="sendQuickMessage('Current fashion trends')">
+                    🔥 Trends 2024
+                </button>
+            </div>
+
+            <!-- User Preferences Panel -->
+            <div class="preferences-panel" id="preferencesPanel">
+                <h3>👤 Your Preferences</h3>
+                <div class="pref-row">
+                    <label>Gender:</label>
+                    <select id="chatGender">
+                        <option value="">Any</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="unisex">Unisex/Non-binary</option>
+                    </select>
+                </div>
+                <div class="pref-row">
+                    <label>Budget:</label>
+                    <select id="chatBudget">
+                        <option value="">Any</option>
+                        <option value="low">Low ($)</option>
+                        <option value="medium">Medium ($$)</option>
+                        <option value="high">Premium ($$$)</option>
+                    </select>
+                </div>
+                <button class="toggle-pref-btn" onclick="togglePreferences()">
+                    ⚙️ Preferences
+                </button>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="chat-input-container">
+                <textarea 
+                    id="chatInput" 
+                    placeholder="Ask me anything about fashion... (e.g., 'What should I wear to a party?')"
+                    rows="2"
+                ></textarea>
+                <button id="sendBtn" onclick="sendMessage()">
+                    <span class="send-icon">📤</span>
+                    Send
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="chatbot-script.js"></script>
+</body>
+</html>

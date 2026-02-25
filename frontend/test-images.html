@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Real Images - StyleSense</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #667eea;
+        }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .test-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+        .test-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .test-card h3 {
+            color: #667eea;
+            margin: 10px 0;
+        }
+        .test-card p {
+            color: #666;
+            font-size: 14px;
+        }
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        .status.success {
+            background: #4caf50;
+            color: white;
+        }
+        .status.error {
+            background: #f44336;
+            color: white;
+        }
+        .info {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Real Images from Myntra Dataset</h1>
+        
+        <div class="info">
+            <strong>📸 Testing Image Display</strong><br>
+            This page tests if the real Myntra product images are loading correctly with HTTPS URLs.
+            All images should load successfully. If you see broken images, check the console (F12).
+        </div>
+
+        <div class="test-grid">
+            <!-- Test Card 1: Top Wear -->
+            <div class="test-card">
+                <img 
+                    src="https://assets.myntassets.com/v1/images/style/properties/Mumbai-Slang-Women-Pink-Kurta_bfe221f31e2a36eb9b3b86f1a1b867f9_images.jpg" 
+                    alt="Top Wear"
+                    onload="this.nextElementSibling.textContent = '✅ Loaded'; this.nextElementSibling.className = 'status success';"
+                    onerror="this.nextElementSibling.textContent = '❌ Failed'; this.nextElementSibling.className = 'status error'; console.error('Failed to load:', this.src);">
+                <div class="status">Loading...</div>
+                <h3>👔 Top Wear</h3>
+                <p>Mumbai Slang Women Pink Kurti</p>
+            </div>
+
+            <!-- Test Card 2: Bottom Wear -->
+            <div class="test-card">
+                <img 
+                    src="https://assets.myntassets.com/v1/images/style/properties/cc6f53873034170c0c51ef872e7dc380_images.jpg" 
+                    alt="Bottom Wear"
+                    onload="this.nextElementSibling.textContent = '✅ Loaded'; this.nextElementSibling.className = 'status success';"
+                    onerror="this.nextElementSibling.textContent = '❌ Failed'; this.nextElementSibling.className = 'status error'; console.error('Failed to load:', this.src);">
+                <div class="status">Loading...</div>
+                <h3>👖 Bottom Wear</h3>
+                <p>Urban Yoga Men Bottoms Black Yoga Pants</p>
+            </div>
+
+            <!-- Test Card 3: Footwear -->
+            <div class="test-card">
+                <img 
+                    src="https://assets.myntassets.com/v1/images/style/properties/4ffbedc1fbe5070d1f43cf8b54e3ab83_images.jpg" 
+                    alt="Footwear"
+                    onload="this.nextElementSibling.textContent = '✅ Loaded'; this.nextElementSibling.className = 'status success';"
+                    onerror="this.nextElementSibling.textContent = '❌ Failed'; this.nextElementSibling.className = 'status error'; console.error('Failed to load:', this.src);">
+                <div class="status">Loading...</div>
+                <h3>👞 Footwear</h3>
+                <p>Nike Men Sports White Casual Shoes</p>
+            </div>
+
+            <!-- Test Card 4: Accessories -->
+            <div class="test-card">
+                <img 
+                    src="https://assets.myntassets.com/v1/images/style/properties/Ed-Hardy-Women-Silver-Dial-Watch_8489e90b002847970d3f5757ce84c5ae_images.jpg" 
+                    alt="Accessories"
+                    onload="this.nextElementSibling.textContent = '✅ Loaded'; this.nextElementSibling.className = 'status success';"
+                    onerror="this.nextElementSibling.textContent = '❌ Failed'; this.nextElementSibling.className = 'status error'; console.error('Failed to load:', this.src);">
+                <div class="status">Loading...</div>
+                <h3>⌚ Accessories</h3>
+                <p>Ed Hardy Women Silver Dial Watch</p>
+            </div>
+        </div>
+
+        <div class="info" style="margin-top: 30px;">
+            <strong>✅ If all images show "✅ Loaded":</strong><br>
+            Great! The real images are working. Go back to the main StyleSense page and try getting recommendations.
+            <br><br>
+            <strong>❌ If any images show "❌ Failed":</strong><br>
+            1. Check your internet connection<br>
+            2. Open browser console (F12) to see error details<br>
+            3. Some old Myntra URLs may be broken - try different outfits<br>
+            4. The images might be blocked by your network/firewall
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="index.html" style="display: inline-block; padding: 15px 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 10px; font-weight: bold;">
+                ← Back to Main StyleSense Page
+            </a>
+        </div>
+    </div>
+
+    <script>
+        console.log('🧪 Image Test Page Loaded');
+        console.log('Testing 4 sample images from Myntra dataset');
+        console.log('All URLs use HTTPS protocol');
+    </script>
+</body>
+</html>

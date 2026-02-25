@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleSense - Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .test-box {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 StyleSense Diagnostic Test</h1>
+    
+    <div class="test-box">
+        <h2>System Status Check</h2>
+        
+        <div id="jsStatus" class="status">
+            ✅ JavaScript is working!
+        </div>
+        
+        <div id="backendStatus" class="status">
+            ⏳ Checking backend connection...
+        </div>
+        
+        <h3>Test Actions:</h3>
+        <button onclick="testBackend()">Test Backend Connection</button>
+        <button onclick="testForm()">Test Form Elements</button>
+        <button onclick="window.location.href='index.html'">Go to Main Page</button>
+        
+        <div id="result"></div>
+    </div>
+    
+    <div class="test-box">
+        <h2>What to Check:</h2>
+        <ol>
+            <li>Is the backend running? (Should show green above)</li>
+            <li>Can you see this page properly?</li>
+            <li>Do the buttons work?</li>
+            <li>Check browser console (F12) for errors</li>
+        </ol>
+        
+        <h3>Common Issues:</h3>
+        <ul>
+            <li><strong>Backend not running:</strong> Run backend with: python -m uvicorn main:app --reload</li>
+            <li><strong>JavaScript errors:</strong> Clear browser cache (Ctrl+Shift+Delete)</li>
+            <li><strong>Page not loading:</strong> Try Incognito mode (Ctrl+Shift+N)</li>
+        </ul>
+    </div>
+
+    <script>
+        // Test JavaScript
+        console.log('✅ JavaScript is loaded and working!');
+        
+        // Test Backend Connection
+        async function testBackend() {
+            const resultDiv = document.getElementById('result');
+            const statusDiv = document.getElementById('backendStatus');
+            
+            resultDiv.innerHTML = '<p>Testing backend connection...</p>';
+            
+            try {
+                const response = await fetch('http://localhost:8000/');
+                const data = await response.json();
+                
+                statusDiv.className = 'status success';
+                statusDiv.innerHTML = '✅ Backend is running!';
+                
+                resultDiv.innerHTML = `
+                    <h3>✅ Backend Connection Successful!</h3>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = '❌ Backend is NOT running!';
+                
+                resultDiv.innerHTML = `
+                    <h3>❌ Backend Connection Failed</h3>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                    <p><strong>Solution:</strong> Start the backend server:</p>
+                    <pre>cd backend
+python -m uvicorn main:app --reload</pre>
+                `;
+            }
+        }
+        
+        // Test Form Elements
+        function testForm() {
+            const resultDiv = document.getElementById('result');
+            
+            // Check if main page elements exist
+            const tests = [
+                { id: 'imageInput', name: 'Image Upload' },
+                { id: 'gender', name: 'Gender Select' },
+                { id: 'occasion', name: 'Occasion Select' },
+                { id: 'budget', name: 'Budget Select' },
+                { id: 'styleForm', name: 'Main Form' }
+            ];
+            
+            let html = '<h3>Form Elements Test:</h3><ul>';
+            
+            // Since we're on test page, we'll just show what to check
+            html += '<li>✅ This test page is working</li>';
+            html += '<li>📝 To test main page, click "Go to Main Page" button</li>';
+            html += '<li>🔍 On main page, press F12 to open console</li>';
+            html += '<li>❌ Look for red error messages in console</li>';
+            html += '</ul>';
+            
+            html += '<h4>What to look for on main page:</h4><ul>';
+            html += '<li>Upload photo section</li>';
+            html += '<li>Gender dropdown</li>';
+            html += '<li>Occasion dropdown</li>';
+            html += '<li>Budget dropdown (should show ₹ symbols)</li>';
+            html += '<li>16 color checkboxes</li>';
+            html += '<li>Submit button</li>';
+            html += '</ul>';
+            
+            resultDiv.innerHTML = html;
+        }
+        
+        // Auto-test backend on load
+        window.addEventListener('load', function() {
+            setTimeout(testBackend, 1000);
+        });
+    </script>
+</body>
+</html>

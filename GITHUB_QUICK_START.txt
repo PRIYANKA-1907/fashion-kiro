@@ -1,0 +1,168 @@
+═══════════════════════════════════════════════════════════════
+   GITHUB PUSH - QUICK START GUIDE
+═══════════════════════════════════════════════════════════════
+
+📋 CHECKLIST:
+
+□ Step 1: Install Git
+   → Download: https://git-scm.com/download/win
+   → Install with default settings
+   → Restart terminal after installation
+
+□ Step 2: Create GitHub Account
+   → Go to: https://github.com
+   → Sign up if you don't have an account
+
+□ Step 3: Create New Repository on GitHub
+   → Click "+" icon → "New repository"
+   → Name: stylesense-ai-fashion-recommender
+   → Description: AI-powered fashion recommender for Indian market
+   → Visibility: Public or Private (your choice)
+   → DO NOT check "Initialize with README"
+   → Click "Create repository"
+
+□ Step 4: Run the Automated Script
+   → Double-click: PUSH_TO_GITHUB.bat
+   → Follow the prompts
+   → Done!
+
+═══════════════════════════════════════════════════════════════
+   OPTION 1: AUTOMATED (EASIEST)
+═══════════════════════════════════════════════════════════════
+
+Just double-click: PUSH_TO_GITHUB.bat
+
+The script will:
+✓ Check if Git is installed
+✓ Configure Git with your name/email
+✓ Initialize repository
+✓ Add all files
+✓ Create first commit
+✓ Connect to GitHub
+✓ Push your code
+
+═══════════════════════════════════════════════════════════════
+   OPTION 2: MANUAL COMMANDS
+═══════════════════════════════════════════════════════════════
+
+Open Command Prompt in your project folder and run:
+
+# Configure Git (first time only)
+git config --global user.name "Your Name"
+git config --global user.email "your.email@example.com"
+
+# Initialize repository
+git init
+
+# Add all files
+git add .
+
+# Create first commit
+git commit -m "Initial commit: StyleSense AI Fashion Recommender"
+
+# Rename branch to main
+git branch -M main
+
+# Add GitHub remote (replace YOUR_USERNAME and REPO_NAME)
+git remote add origin https://github.com/YOUR_USERNAME/REPO_NAME.git
+
+# Push to GitHub
+git push -u origin main
+
+═══════════════════════════════════════════════════════════════
+   OPTION 3: GITHUB DESKTOP (EASIEST FOR BEGINNERS)
+═══════════════════════════════════════════════════════════════
+
+1. Download GitHub Desktop: https://desktop.github.com/
+2. Install and sign in with your GitHub account
+3. Click "Add" → "Add existing repository"
+4. Browse to: C:\Users\Rathi Devi S\Desktop\fashion kiro
+5. Click "Publish repository"
+6. Choose name and visibility
+7. Click "Publish repository"
+8. Done!
+
+═══════════════════════════════════════════════════════════════
+   AUTHENTICATION
+═══════════════════════════════════════════════════════════════
+
+When Git asks for credentials:
+
+Username: your_github_username
+Password: USE PERSONAL ACCESS TOKEN (not your password!)
+
+To create a Personal Access Token:
+1. Go to: https://github.com/settings/tokens
+2. Click "Generate new token" → "Generate new token (classic)"
+3. Name: "StyleSense Project"
+4. Expiration: Choose duration (90 days recommended)
+5. Select scopes: Check "repo"
+6. Click "Generate token"
+7. COPY THE TOKEN (you won't see it again!)
+8. Use this token as your password
+
+═══════════════════════════════════════════════════════════════
+   AFTER FIRST PUSH - DAILY WORKFLOW
+═══════════════════════════════════════════════════════════════
+
+When you make changes:
+
+git add .
+git commit -m "Description of changes"
+git push
+
+Example commit messages:
+- "Add new color options"
+- "Fix: Resolve image loading issue"
+- "Update: Change pricing to Indian Rupees"
+- "Feature: Add brand information"
+
+═══════════════════════════════════════════════════════════════
+   FILES CREATED FOR YOU
+═══════════════════════════════════════════════════════════════
+
+✓ .gitignore          - Protects your API keys
+✓ README.md           - Project documentation
+✓ PUSH_TO_GITHUB.bat  - Automated push script
+✓ GITHUB_PUSH_GUIDE.md - Detailed instructions
+
+═══════════════════════════════════════════════════════════════
+   IMPORTANT: YOUR API KEY IS PROTECTED
+═══════════════════════════════════════════════════════════════
+
+The .gitignore file prevents backend/.env from being uploaded.
+This keeps your Groq API key safe!
+
+Files that WON'T be uploaded:
+✗ backend/.env (contains API key)
+✗ backend/__pycache__/
+✗ *.pyc files
+
+═══════════════════════════════════════════════════════════════
+   TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+Problem: "git is not recognized"
+Solution: Install Git from https://git-scm.com/download/win
+
+Problem: "Authentication failed"
+Solution: Use Personal Access Token instead of password
+
+Problem: "remote origin already exists"
+Solution: git remote remove origin
+         Then add it again
+
+Problem: "failed to push some refs"
+Solution: git pull origin main --rebase
+         git push
+
+═══════════════════════════════════════════════════════════════
+   NEED HELP?
+═══════════════════════════════════════════════════════════════
+
+Read the detailed guide: GITHUB_PUSH_GUIDE.md
+
+Or use GitHub Desktop for a visual interface:
+https://desktop.github.com/
+
+═══════════════════════════════════════════════════════════════

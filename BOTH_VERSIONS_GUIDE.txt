@@ -1,0 +1,130 @@
+╔══════════════════════════════════════════════════════════════╗
+║     StyleSense - Two Versions Available!                    ║
+╚══════════════════════════════════════════════════════════════╝
+
+🎯 CHOOSE YOUR VERSION:
+
+┌─────────────────────────────────────────────────────────────┐
+│  VERSION 1: HTML/FastAPI (Original)                         │
+├─────────────────────────────────────────────────────────────┤
+│  📁 Files: frontend/index.html + backend/main.py            │
+│  🚀 Run: Open frontend/index.html in browser                │
+│  🌐 Port: http://localhost:8000 (backend)                   │
+│  ✨ Features:                                                │
+│     • Full CSS control                                       │
+│     • Separate frontend/backend                              │
+│     • Production-ready                                       │
+│     • Real dress images                                      │
+│     • AI-powered recommendations                             │
+│                                                              │
+│  📝 Status: ✅ Backend running on port 8000                 │
+└─────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────┐
+│  VERSION 2: Streamlit (New!)                                │
+├─────────────────────────────────────────────────────────────┤
+│  📁 File: streamlit_app.py                                   │
+│  🚀 Run: python -m streamlit run streamlit_app.py           │
+│  🌐 Port: http://localhost:8501                             │
+│  ✨ Features:                                                │
+│     • Pure Python (no HTML/CSS/JS)                           │
+│     • All-in-one file                                        │
+│     • Auto-refresh                                           │
+│     • Easy deployment                                        │
+│     • Real dress images                                      │
+│     • AI-powered recommendations                             │
+│     • Mobile-responsive                                      │
+│                                                              │
+│  📝 Status: ✅ Ready to run                                 │
+└─────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════
+
+🚀 QUICK START COMMANDS:
+
+HTML Version:
+  1. Backend already running on port 8000
+  2. Open: frontend/index.html
+  3. Upload photo and get recommendations!
+
+Streamlit Version:
+  1. Run: python -m streamlit run streamlit_app.py
+  2. Browser opens automatically
+  3. Upload photo and get recommendations!
+
+═══════════════════════════════════════════════════════════════
+
+🎨 FEATURES COMPARISON:
+
+┌──────────────────┬─────────────────┬─────────────────┐
+│    Feature       │  HTML Version   │ Streamlit Ver.  │
+├──────────────────┼─────────────────┼─────────────────┤
+│ Real Images      │       ✅        │       ✅        │
+│ AI Analysis      │       ✅        │       ✅        │
+│ Visual Cards     │       ✅        │       ✅        │
+│ Styling Tips     │       ✅        │       ✅        │
+│ Mobile Support   │       ✅        │       ✅        │
+│ Auto-refresh     │       ❌        │       ✅        │
+│ Pure Python      │       ❌        │       ✅        │
+│ Easy Deploy      │       ❌        │       ✅        │
+│ Full CSS Control │       ✅        │       ⚠️        │
+│ Separate Backend │       ✅        │       ❌        │
+└──────────────────┴─────────────────┴─────────────────┘
+
+═══════════════════════════════════════════════════════════════
+
+🔑 ENABLE AI (Both Versions):
+
+1. Get API Key: https://makersuite.google.com/app/apikey
+2. Create backend/.env file:
+   GEMINI_API_KEY=your_key_here
+3. Restart app
+4. AI analyzes your photos!
+
+═══════════════════════════════════════════════════════════════
+
+📁 PROJECT FILES:
+
+Main Apps:
+  • frontend/index.html          → HTML version
+  • streamlit_app.py             → Streamlit version
+  • backend/main.py              → FastAPI backend
+
+Launchers:
+  • RUN_STYLESENSE.bat           → HTML version
+  • RUN_STREAMLIT.bat            → Streamlit version
+
+Documentation:
+  • README.md                    → Project overview
+  • STREAMLIT_GUIDE.md           → Streamlit details
+  • STREAMLIT_SUMMARY.md         → Version comparison
+  • BOTH_VERSIONS_GUIDE.txt      → This file
+
+═══════════════════════════════════════════════════════════════
+
+💡 RECOMMENDATIONS:
+
+Use HTML Version if:
+  • You need full CSS customization
+  • Building for production
+  • Want separate frontend/backend
+  • Need specific browser features
+
+Use Streamlit Version if:
+  • You want quick prototyping
+  • Pure Python development
+  • Easy deployment needed
+  • Sharing with non-technical users
+  • Building internal tools
+
+═══════════════════════════════════════════════════════════════
+
+🎉 BOTH VERSIONS WORK PERFECTLY!
+
+You can run them simultaneously:
+  • HTML: http://localhost:8000
+  • Streamlit: http://localhost:8501
+
+Choose the one that fits your needs! 👗✨
+
+═══════════════════════════════════════════════════════════════

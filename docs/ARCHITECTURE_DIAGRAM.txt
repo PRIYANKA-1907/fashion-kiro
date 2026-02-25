@@ -1,0 +1,247 @@
+# StyleSense System Architecture Diagram
+
+## High-Level Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                              CLIENT LAYER                                    │
+│                                                                              │
+│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐         │
+│  │   Web Browser    │  │   Mobile App     │  │   API Clients    │         │
+│  │  (React/HTML)    │  │  (Flutter/RN)    │  │   (Third-party)  │         │
+│  │                  │  │                  │  │                  │         │
+│  │  - Image Upload  │  │  - Camera        │  │  - Integrations  │         │
+│  │  - Chat UI       │  │  - Push Notif    │  │  - Webhooks      │         │
+│  │  - Wardrobe      │  │  - Offline Mode  │  │  - Analytics     │         │
+│  └──────────────────┘  └──────────────────┘  └──────────────────┘         │
+│           │                     │                      │                    │
+└───────────┼─────────────────────┼──────────────────────┼────────────────────┘
+            │                     │                      │
+            └─────────────────────┴──────────────────────┘
+                                  │
+                                  ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           API GATEWAY LAYER                                  │
+│                                                                              │
+│  ┌────────────────────────────────────────────────────────────────────────┐ │
+│  │                      FastAPI Gateway                                    │ │
+│  │                                                                         │ │
+│  │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌───────────┐ │ │
+│  │  │     Auth     │  │ Rate Limit   │  │     CORS     │  │   Logging │ │ │
+│  │  │  (JWT/OAuth) │  │  (Redis)     │  │  (Security)  │  │  (ELK)    │ │ │
+│  │  └──────────────┘  └──────────────┘  └──────────────┘  └───────────┘ │ │
+│  │                                                                         │ │
+│  │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐                │ │
+│  │  │  Validation  │  │   Routing    │  │  Load Balance│                │ │
+│  │  │  (Pydantic)  │  │  (FastAPI)   │  │  (Nginx)     │                │ │
+│  │  └──────────────┘  └──────────────┘  └──────────────┘                │ │
+│  └────────────────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        BUSINESS LOGIC LAYER                                  │
+│                                                                              │
+│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐         │
+│  │  User Service    │  │  Style Service   │  │  Trend Service   │         │
+│  │                  │  │                  │  │                  │         │
+│  │  - Registration  │  │  - Recommendations│  │  - Trend Analysis│         │
+│  │  - Profile Mgmt  │  │  - Outfit Gen    │  │  - Seasonal Data │         │
+│  │  - Preferences   │  │  - Style Rules   │  │  - Regional Map  │         │
+│  └──────────────────┘  └──────────────────┘  └──────────────────┘         │
+│                                                                              │
+│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐         │
+│  │  Image Service   │  │   AI Service     │  │  Chat Service    │         │
+│  │                  │  │                  │  │                  │         │
+│  │  - Upload        │  │  - Gemini API    │  │  - WebSocket     │         │
+│  │  - Processing    │  │  - HF Models     │  │  - Conversation  │         │
+│  │  - Analysis      │  │  - IBM Watson    │  │  - Context Mgmt  │         │
+│  └──────────────────┘  └──────────────────┘  └──────────────────┘         │
+│                                                                              │
+│  ┌──────────────────┐  ┌──────────────────┐                                │
+│  │ Wardrobe Service │  │ Analytics Service│                                │
+│  │                  │  │                  │                                │
+│  │  - Item Mgmt     │  │  - Event Tracking│                                │
+│  │  - Mix & Match   │  │  - Metrics       │                                │
+│  │  - History       │  │  - Reporting     │                                │
+│  └──────────────────┘  └──────────────────┘                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                            AI/ML LAYER                                       │
+│                                                                              │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │                      Generative AI Services                           │  │
+│  │                                                                       │  │
+│  │  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐  │  │
+│  │  │   Gemini API     │  │   Groq API       │  │   IBM Watson     │  │  │
+│  │  │                  │  │                  │  │                  │  │  │
+│  │  │  - gemini-1.5-   │  │  - mixtral-8x7b  │  │  - Custom Models │  │  │
+│  │  │    flash         │  │  - Fast Inference│  │  - Enterprise ML │  │  │
+│  │  │  - Vision API    │  │  - Real-time     │  │  - Model Hosting │  │  │
+│  │  │  - Descriptions  │  │  - Chat          │  │  - Versioning    │  │  │
+│  │  └──────────────────┘  └──────────────────┘  └──────────────────┘  │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │                    Computer Vision Services                           │  │
+│  │                                                                       │  │
+│  │  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐  │  │
+│  │  │  Hugging Face    │  │  Custom Models   │  │  Image Processing│  │  │
+│  │  │                  │  │                  │  │                  │  │  │
+│  │  │  - Fashion CLIP  │  │  - Fine-tuned    │  │  - PIL/Pillow    │  │  │
+│  │  │  - Segmentation  │  │  - Pattern Recog │  │  - OpenCV        │  │  │
+│  │  │  - Classification│  │  - Color Extract │  │  - Preprocessing │  │  │
+│  │  └──────────────────┘  └──────────────────┘  └──────────────────┘  │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │                      Vector & Embedding Services                      │  │
+│  │                                                                       │  │
+│  │  ┌──────────────────┐  ┌──────────────────┐                         │  │
+│  │  │   Pinecone       │  │   Weaviate       │                         │  │
+│  │  │                  │  │                  │                         │  │
+│  │  │  - Style Vectors │  │  - Semantic      │                         │  │
+│  │  │  - Similarity    │  │    Search        │                         │  │
+│  │  │  - Recommendations│  │  - Embeddings    │                         │  │
+│  │  └──────────────────┘  └──────────────────┘                         │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                            DATA LAYER                                        │
+│                                                                              │
+│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐         │
+│  │   PostgreSQL     │  │      Redis       │  │     MongoDB      │         │
+│  │                  │  │                  │  │                  │         │
+│  │  - Users         │  │  - Sessions      │  │  - Preferences   │         │
+│  │  - Profiles      │  │  - Cache         │  │  - History       │         │
+│  │  - Recommendations│  │  - Rate Limits   │  │  - Analytics     │         │
+│  │  - Wardrobe      │  │  - Pub/Sub       │  │  - Conversations │         │
+│  │  - Trends        │  │  - Queues        │  │  - Logs          │         │
+│  │                  │  │                  │  │                  │         │
+│  │  Multi-AZ        │  │  Cluster Mode    │  │  Replica Set     │         │
+│  │  Auto-backup     │  │  Persistence     │  │  Sharding        │         │
+│  └──────────────────┘  └──────────────────┘  └──────────────────┘         │
+│                                                                              │
+│  ┌──────────────────┐  ┌──────────────────┐                                │
+│  │   AWS S3/Blob    │  │   Vector DB      │                                │
+│  │                  │  │                  │                                │
+│  │  - User Images   │  │  - Style Vectors │                                │
+│  │  - Outfit Photos │  │  - Embeddings    │                                │
+│  │  - Assets        │  │  - Similarity    │                                │
+│  │                  │  │                  │                                │
+│  │  CDN Integration │  │  Fast Retrieval  │                                │
+│  │  Lifecycle Policy│  │  Indexing        │                                │
+│  └──────────────────┘  └──────────────────┘                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                      INFRASTRUCTURE LAYER                                    │
+│                                                                              │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │                    Container Orchestration                            │  │
+│  │                                                                       │  │
+│  │  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐  │  │
+│  │  │   Kubernetes     │  │     Docker       │  │   Helm Charts    │  │  │
+│  │  │                  │  │                  │  │                  │  │  │
+│  │  │  - Deployments   │  │  - Containers    │  │  - Packages      │  │  │
+│  │  │  - Services      │  │  - Images        │  │  - Templates     │  │  │
+│  │  │  - Auto-scaling  │  │  - Compose       │  │  - Versioning    │  │  │
+│  │  └──────────────────┘  └──────────────────┘  └──────────────────┘  │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │                    Monitoring & Observability                         │  │
+│  │                                                                       │  │
+│  │  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐  │  │
+│  │  │   Prometheus     │  │     Grafana      │  │   ELK Stack      │  │  │
+│  │  │                  │  │                  │  │                  │  │  │
+│  │  │  - Metrics       │  │  - Dashboards    │  │  - Logs          │  │  │
+│  │  │  - Alerts        │  │  - Visualization │  │  - Search        │  │  │
+│  │  │  - Time-series   │  │  - Reporting     │  │  - Analysis      │  │  │
+│  │  └──────────────────┘  └──────────────────┘  └──────────────────┘  │  │
+│  │                                                                       │  │
+│  │  ┌──────────────────┐  ┌──────────────────┐                         │  │
+│  │  │     Jaeger       │  │   PagerDuty      │                         │  │
+│  │  │                  │  │                  │                         │  │
+│  │  │  - Tracing       │  │  - Alerting      │                         │  │
+│  │  │  - Performance   │  │  - On-call       │                         │  │
+│  │  └──────────────────┘  └──────────────────┘                         │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │                         CI/CD Pipeline                                │  │
+│  │                                                                       │  │
+│  │  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐  │  │
+│  │  │  GitHub Actions  │  │     GitLab CI    │  │   ArgoCD         │  │  │
+│  │  │                  │  │                  │  │                  │  │  │
+│  │  │  - Build         │  │  - Test          │  │  - GitOps        │  │  │
+│  │  │  - Test          │  │  - Deploy        │  │  - Sync          │  │  │
+│  │  │  - Deploy        │  │  - Rollback      │  │  - Automation    │  │  │
+│  │  └──────────────────┘  └──────────────────┘  └──────────────────┘  │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+## Data Flow: Recommendation Generation
+
+User Request → API Gateway → Style Service → [Parallel Processing]
+                                                    ↓
+                    ┌───────────────────────────────┼───────────────────────────────┐
+                    │                               │                               │
+              Image Analysis                  User Profile                    Trend Lookup
+              (Hugging Face)                  (PostgreSQL)                    (Redis Cache)
+                    │                               │                               │
+                    └───────────────────────────────┼───────────────────────────────┘
+                                                    ↓
+                                          Context Aggregation
+                                                    ↓
+                                        Recommendation Engine
+                                                    ↓
+                                          AI Enhancement
+                                          (Gemini API)
+                                                    ↓
+                                        Response Formatting
+                                                    ↓
+                                          Cache (Redis)
+                                                    ↓
+                                        Store (MongoDB)
+                                                    ↓
+                                          Return to User
+
+## Security Layers
+
+┌─────────────────────────────────────────────────────────────────┐
+│  Layer 1: Network Security                                      │
+│  - WAF (Web Application Firewall)                               │
+│  - DDoS Protection                                              │
+│  - VPC/Private Subnets                                          │
+└─────────────────────────────────────────────────────────────────┘
+                            ↓
+┌─────────────────────────────────────────────────────────────────┐
+│  Layer 2: Application Security                                  │
+│  - JWT Authentication                                           │
+│  - Rate Limiting                                                │
+│  - Input Validation                                             │
+│  - CORS Configuration                                           │
+└─────────────────────────────────────────────────────────────────┘
+                            ↓
+┌─────────────────────────────────────────────────────────────────┐
+│  Layer 3: Data Security                                         │
+│  - Encryption at Rest (AES-256)                                 │
+│  - Encryption in Transit (TLS 1.3)                              │
+│  - Password Hashing (bcrypt)                                    │
+│  - Secure Key Management                                        │
+└─────────────────────────────────────────────────────────────────┘
+                            ↓
+┌─────────────────────────────────────────────────────────────────┐
+│  Layer 4: Compliance & Privacy                                  │
+│  - GDPR Compliance                                              │
+│  - Data Retention Policies                                      │
+│  - Audit Logging                                                │
+│  - Privacy Controls                                             │
+└─────────────────────────────────────────────────────────────────┘
+```
